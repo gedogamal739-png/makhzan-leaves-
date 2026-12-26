@@ -41,7 +41,7 @@
     .header {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
       color: #FFFFFF;
-      padding: 18px 20px 26px;
+      padding: 18px 20px 28px;
       border-bottom-left-radius: 28px;
       border-bottom-right-radius: 28px;
       border-bottom: 5px solid var(--amber);
@@ -113,38 +113,6 @@
       flex: 1;
     }
 
-    /* Tabs */
-    .tabs {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
-      margin-bottom: 18px;
-    }
-
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: 'Cairo', sans-serif;
-      font-size: 13.5px;
-      font-weight: 700;
-      padding: 10px 8px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--navy);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(27, 54, 93, 0.22);
-    }
-
     /* Card */
     .card {
       background: var(--card);
@@ -152,11 +120,6 @@
       border-radius: 22px;
       padding: 24px 20px;
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-      display: none;
-    }
-
-    .card.active {
-      display: block;
     }
 
     .card-title {
@@ -233,15 +196,6 @@
       cursor: not-allowed;
     }
 
-    .btn-amber {
-      background: var(--amber);
-      color: #FFFFFF;
-    }
-
-    .btn-amber:hover {
-      background: #B45309;
-    }
-
     .alert {
       margin-top: 16px;
       padding: 12px 14px;
@@ -267,47 +221,6 @@
       border: 1px solid #FECACA;
     }
 
-    .status-box {
-      background: var(--bg);
-      border: 1px dashed #CBD5E1;
-      border-radius: 16px;
-      padding: 16px;
-      font-size: 13.5px;
-      line-height: 1.8;
-      color: var(--text);
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--amber-light);
-      color: var(--amber);
-      font-weight: 800;
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      margin-bottom: 8px;
-    }
-
-    .recent-list {
-      margin-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .recent-item {
-      border: 1px solid var(--border);
-      border-right: 4px solid var(--amber);
-      border-radius: 14px;
-      padding: 12px 14px;
-      background: #FAFBFC;
-      font-size: 13.5px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
     footer {
       text-align: center;
       padding: 16px;
@@ -328,21 +241,14 @@
         </div>
         <div>
           <div class="brand-title">إجازات المخزن المحلي</div>
-          <div class="brand-sub">نظام تسجيل ومتابعة طلبات الإجازة</div>
+          <div class="brand-sub">نظام تسجيل طلبات الإجازة</div>
         </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="request">طلب إجازة</button>
-      <button class="tab-btn" data-tab="tracker">لوحة المتابعة</button>
-      <button class="tab-btn" data-tab="settings">إعدادات الربط</button>
-    </div>
-
-    <!-- Tab 1: Request -->
-    <section id="tab-request" class="card active">
+    <section class="card">
       <h1 class="card-title">تقديم طلب إجازة جديد</h1>
       <form id="leaveForm">
         <div class="form-group">
@@ -365,35 +271,6 @@
       </form>
       <div id="formAlert" class="alert"></div>
     </section>
-
-    <!-- Tab 2: Tracker -->
-    <section id="tab-tracker" class="card">
-      <h2 class="card-title">لوحة المتابعة والطلبات الأخيرة</h2>
-      <div class="status-box">
-        <span class="badge">القاعدة المرتبطة</span>
-        <div><strong>الملف:</strong> متابعة رصيد الإجازات</div>
-        <div><strong>التبويب:</strong> ردود النموذج 1</div>
-        <div><strong>حالة الرابط:</strong> <span id="connectionStatus">غير مضبوط بعد</span></div>
-      </div>
-
-      <div id="recentList" class="recent-list"></div>
-    </section>
-
-    <!-- Tab 3: Settings -->
-    <section id="tab-settings" class="card">
-      <h2 class="card-title">إعدادات الربط (Apps Script)</h2>
-      <div class="form-group">
-        <label for="webAppUrl">رابط تطبيق الويب (Web App URL)</label>
-        <input
-          type="url"
-          id="webAppUrl"
-          placeholder="https://script.google.com/macros/s/....../exec"
-        />
-        <div class="hint">الصق الرابط المنتهي بـ <code>/exec</code> بعد نشر السكريبت كـ Web App.</div>
-      </div>
-      <button type="button" id="saveUrlBtn" class="btn-primary btn-amber">حفظ الرابط</button>
-      <div id="settingsAlert" class="alert"></div>
-    </section>
   </main>
 
   <footer>
@@ -401,89 +278,20 @@
   </footer>
 
   <script>
-    const STORAGE_KEY_URL = "makhzan_leave_webapp_url_v1";
+    const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzzEpBA6-GrxXVHIZis-8GWVD_fw3bF4xZUPDv1e3bn6-VjrhpJZ528JHOq0W2WNgID/exec";
     const STORAGE_KEY_RECENT = "makhzan_leave_recent_v1";
-
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const cards = {
-      request: document.getElementById("tab-request"),
-      tracker: document.getElementById("tab-tracker"),
-      settings: document.getElementById("tab-settings")
-    };
-
-    const webAppUrlInput = document.getElementById("webAppUrl");
-    const saveUrlBtn = document.getElementById("saveUrlBtn");
-    const settingsAlert = document.getElementById("settingsAlert");
-    const connectionStatus = document.getElementById("connectionStatus");
 
     const leaveForm = document.getElementById("leaveForm");
     const submitBtn = document.getElementById("submitBtn");
     const formAlert = document.getElementById("formAlert");
-    const recentList = document.getElementById("recentList");
 
-    function showAlert(el, type, msg) {
-      el.className = `alert show ${type}`;
-      el.textContent = msg;
-    }
-
-    function switchTab(tabName) {
-      tabBtns.forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabName));
-      Object.entries(cards).forEach(([key, card]) => {
-        card.classList.toggle("active", key === tabName);
-      });
-    }
-
-    tabBtns.forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-
-    function loadSettings() {
-      const savedUrl = localStorage.getItem(STORAGE_KEY_URL) || "";
-      webAppUrlInput.value = savedUrl;
-      if (savedUrl) {
-        connectionStatus.textContent = "متصل (محفوظ محليًا)";
-        connectionStatus.style.color = "#0F766E";
-      } else {
-        connectionStatus.textContent = "غير مضبوط بعد";
-        connectionStatus.style.color = "#B91C1C";
-      }
-    }
-
-    saveUrlBtn.addEventListener("click", () => {
-      const url = webAppUrlInput.value.trim();
-      if (!url || !url.startsWith("https://script.google.com/")) {
-        showAlert(settingsAlert, "error", "من فضلك أدخل رابط Apps Script صحيح ينتهي بـ /exec.");
-        return;
-      }
-      localStorage.setItem(STORAGE_KEY_URL, url);
-      loadSettings();
-      showAlert(settingsAlert, "success", "تم حفظ رابط الربط بنجاح.");
-    });
-
-    function renderRecent() {
-      const items = JSON.parse(localStorage.getItem(STORAGE_KEY_RECENT) || "[]");
-      if (!items.length) {
-        recentList.innerHTML = '<div class="hint">لا توجد طلبات مرسلة من هذا الجهاز بعد.</div>';
-        return;
-      }
-      recentList.innerHTML = items.map(item => `
-        <div class="recent-item">
-          <div>
-            <strong>كود: ${item.code}</strong> — تاريخ: ${item.date}
-          </div>
-          <div><strong>${item.days}</strong> يوم</div>
-        </div>
-      `).join("");
+    function showAlert(type, msg) {
+      formAlert.className = `alert show ${type}`;
+      formAlert.textContent = msg;
     }
 
     leaveForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const url = (localStorage.getItem(STORAGE_KEY_URL) || "").trim();
-      if (!url) {
-        showAlert(formAlert, "error", "برجاء إدخال وحفظ رابط Apps Script أولاً من تبويب إعدادات الربط.");
-        switchTab("settings");
-        return;
-      }
 
       const payload = {
         code: document.getElementById("empCode").value.trim(),
@@ -496,7 +304,7 @@
       formAlert.className = "alert";
 
       try {
-        await fetch(url, {
+        await fetch(WEBAPP_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -506,20 +314,16 @@
         const recent = JSON.parse(localStorage.getItem(STORAGE_KEY_RECENT) || "[]");
         recent.unshift({ ...payload, sentAt: new Date().toISOString() });
         localStorage.setItem(STORAGE_KEY_RECENT, JSON.stringify(recent.slice(0, 15)));
-        renderRecent();
 
         leaveForm.reset();
-        showAlert(formAlert, "success", "تم إرسال الطلب بنجاح وتسجيله في قائمة المتابعة.");
+        showAlert("success", "تم إرسال طلب الإجازة بنجاح.");
       } catch (err) {
-        showAlert(formAlert, "error", "تعذر إرسال الطلب. تأكد من الإنترنت وصحة رابط النشر /exec.");
+        showAlert("error", "تعذر إرسال الطلب. تأكد من الإنترنت وحاول مرة أخرى.");
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "إرسال الطلب";
       }
     });
-
-    loadSettings();
-    renderRecent();
   </script>
 </body>
 </html>
