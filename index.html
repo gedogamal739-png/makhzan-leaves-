@@ -88,6 +88,12 @@
     const btn = document.getElementById("submitBtn");
     const msg = document.getElementById("msg");
 
+    function showMsg(text, type) {
+      msg.textContent = text;
+      msg.className = "msg " + type;
+      msg.style.display = "block";
+    }
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       btn.disabled = true;
@@ -107,12 +113,10 @@
           mode: "no-cors",
           body: JSON.stringify(payload),
         });
-        msg.textContent = "تم إرسال الطلب بنجاح ✅";
-        msg.className = "msg ok";
+        showMsg("تم إرسال الطلب بنجاح ✅", "ok");
         form.reset();
       } catch (err) {
-        msg.textContent = "حدث خطأ أثناء الإرسال، حاول مرة أخرى.";
-        msg.className = "msg err";
+        showMsg("حدث خطأ أثناء الإرسال: " + (err && err.message ? err.message : "حاول مرة أخرى."), "err");
       } finally {
         btn.disabled = false;
         btn.textContent = "إرسال الطلب";
