@@ -6,37 +6,42 @@
   <title>طلب إجازة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: #eef2f6; color: #1e293b; display: flex; justify-content: center; min-height: 100vh; }
     .app { width: 100%; max-width: 440px; background: #fff; min-height: 100vh; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08); }
     .header {
-      background: linear-gradient(135deg, #102a4c 0%, #1d3f6e 100%);
-      color: #fff; padding: 28px 20px 44px; display: flex; align-items: center; gap: 14px;
+      background: linear-gradient(135deg, #0b1f3a 0%, #16335b 100%);
+      color: #fff; padding: 20px 20px 38px;
       border-bottom: 4px solid #f59e0b; border-bottom-left-radius: 26px; border-bottom-right-radius: 26px;
     }
-    .name-badge {
-      min-width: 96px; padding: 10px 14px; border-radius: 16px; border: 2px solid #f59e0b;
-      display: flex; align-items: center; justify-content: center; text-align: center;
-      font-family: 'Aref Ruqaa', 'Cairo', serif; font-size: 20px; font-weight: 700;
-      color: #fbbf24; line-height: 1.25; flex-shrink: 0;
-      background: rgba(255,255,255,0.08); box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    .top-badge {
+      display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin-bottom: 12px;
     }
-    .header h1 { margin: 0; font-size: 21px; font-weight: 800; }
-    .header p { margin: 6px 0 0; font-size: 13px; color: #cbd5e1; border-top: 2px solid #f59e0b; padding-top: 6px; display: inline-block; }
+    .avatar-sm {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1.5px solid #f59e0b;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex; align-items: center; justify-content: center;
+      color: #fbbf24; font-weight: 700; font-size: 13px; flex-shrink: 0;
+    }
+    .name-sm { font-size: 14px; font-weight: 700; color: #fff; }
+    .header-title { text-align: center; margin-top: 4px; }
+    .header-title h1 { margin: 0; font-size: 22px; font-weight: 800; color: #fff; }
+    .header-title p { margin: 3px 0 0; font-size: 12px; color: #cbd5e1; }
     .card {
-      background: #fff; margin: -24px 16px 24px; padding: 22px 18px;
+      background: #fff; margin: -22px 16px 24px; padding: 22px 18px;
       border-radius: 20px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
     }
-    .card h2 { margin: 0 0 18px; font-size: 20px; color: #0f294a; }
+    .card h2 { margin: 0 0 16px; font-size: 18px; color: #0f294a; font-weight: 800; }
     label { display: block; font-weight: 700; font-size: 15px; margin: 14px 0 6px; color: #0f172a; }
     input {
       width: 100%; padding: 13px 14px; font-size: 16px; border: 1.5px solid #cbd5e1;
       border-radius: 12px; outline: none; background: #f8fafc; transition: 0.2s;
     }
     input:focus { border-color: #1d3f6e; background: #fff; }
-    .hint { font-size: 12px; color: #64748b; margin-top: 6px; }
+    .hint { font-size: 12px; color: #64748b; margin-top: 6px; line-height: 1.4; }
     button {
       width: 100%; margin-top: 24px; padding: 14px; border: none; border-radius: 12px;
       background: #142f55; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer;
@@ -50,8 +55,11 @@
 <body>
   <div class="app">
     <div class="header">
-      <div class="name-badge">محمد جمال</div>
-      <div>
+      <div class="top-badge">
+        <div class="avatar-sm">م.ج</div>
+        <span class="name-sm">محمد جمال</span>
+      </div>
+      <div class="header-title">
         <h1>طلب إجازة</h1>
         <p>إجازات المخزن المحلي</p>
       </div>
