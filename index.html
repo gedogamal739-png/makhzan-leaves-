@@ -36,71 +36,59 @@
     header {
       background: linear-gradient(135deg, var(--navy), var(--navy-2));
       color: #fff;
-      padding: 24px 20px 64px;
+      padding: 16px 20px 56px;
       text-align: center;
     }
 
     .topbar {
       max-width: 520px;
-      margin: 0 auto 18px;
+      margin: 0 auto 12px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    /* تصميم شعار MG الاحترافي */
-    .brand-container {
-      display: flex;
-      flex-direction: column;
+    /* هيدر الشعار الأفقي المصغر */
+    .brand-header {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 14px 24px;
-      border-radius: 16px;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 8px 16px;
+      border-radius: 12px;
       backdrop-filter: blur(8px);
     }
 
-    .logo-mg {
-      width: 54px;
-      height: 54px;
+    /* الأيقونة السداسية المصغرة */
+    .brand-icon {
+      width: 28px;
+      height: 28px;
       background: #ffffff;
-      border-radius: 12px;
+      border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      border: 1.5px solid var(--gold);
       position: relative;
+      flex-shrink: 0;
     }
 
-    .logo-mg::before {
-      content: "MG";
+    .brand-icon::before {
+      content: "م.ج";
       font-family: "Cairo", sans-serif;
-      font-size: 24px;
+      font-size: 11px;
       font-weight: 800;
-      background: linear-gradient(135deg, #11141a 40%, #717985 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: -1px;
+      color: var(--navy);
     }
 
-    .brand-name {
+    .brand-title {
       font-size: 14px;
       font-weight: 700;
       color: #ffffff;
-      letter-spacing: 0.5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .brand-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--gold);
-      display: inline-block;
+      letter-spacing: 0.2px;
+      line-height: 1;
     }
 
     .hero {
@@ -110,7 +98,7 @@
 
     .hero h1 {
       margin: 0 0 4px;
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
       color: #ffffff;
     }
@@ -124,7 +112,7 @@
 
     main {
       max-width: 520px;
-      margin: -42px auto 32px;
+      margin: -36px auto 32px;
       padding: 0 16px;
     }
 
@@ -138,7 +126,7 @@
 
     .card h2 {
       margin: 0 0 18px;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--navy);
     }
@@ -221,12 +209,9 @@
 <body>
   <header>
     <div class="topbar">
-      <div class="brand-container">
-        <div class="logo-mg"></div>
-        <div class="brand-name">
-          <span class="brand-dot"></span>
-          MOHAMED GAMAL
-        </div>
+      <div class="brand-header">
+        <span class="brand-title">محمد جمال</span>
+        <div class="brand-icon"></div>
       </div>
     </div>
     <div class="hero">
