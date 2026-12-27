@@ -3,123 +3,259 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>طلب إجازة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+  <title>طلب إجازة - إجازات المخزن المحلي</title>
   <style>
-    * { box-sizing: border-box; font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #eef2f6; color: #1e293b; display: flex; justify-content: center; min-height: 100vh; }
-    .app { width: 100%; max-width: 440px; background: #fff; min-height: 100vh; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08); }
-    .header {
-      background: linear-gradient(135deg, #0b1f3a 0%, #16335b 100%);
-      color: #fff; padding: 20px 20px 38px;
-      border-bottom: 4px solid #f59e0b; border-bottom-left-radius: 26px; border-bottom-right-radius: 26px;
+    :root {
+      --navy: #0f274a;
+      --navy-2: #193b6b;
+      --gold: #d4a017;
+      --bg: #f3f5f9;
+      --card: #ffffff;
+      --text: #1c2430;
+      --muted: #647084;
+      --border: #dce2ec;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --error-bg: #fee2e2;
+      --error-text: #991b1b;
     }
-    .top-badge {
-      display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin-bottom: 12px;
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
     }
-    .avatar-sm {
-      width: 32px; height: 32px; border-radius: 50%;
-      border: 1.5px solid #f59e0b;
-      background: rgba(255, 255, 255, 0.06);
-      display: flex; align-items: center; justify-content: center;
-      color: #fbbf24; font-weight: 700; font-size: 13px; flex-shrink: 0;
+
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: #fff;
+      padding: 18px 20px 64px;
     }
-    .name-sm { font-size: 14px; font-weight: 700; color: #fff; }
-    .header-title { text-align: center; margin-top: 4px; }
-    .header-title h1 { margin: 0; font-size: 22px; font-weight: 800; color: #fff; }
-    .header-title p { margin: 3px 0 0; font-size: 12px; color: #cbd5e1; }
+
+    .topbar {
+      max-width: 520px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .hero {
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 14px;
+    }
+
+    main {
+      max-width: 520px;
+      margin: -42px auto 32px;
+      padding: 0 16px;
+    }
+
     .card {
-      background: #fff; margin: -22px 16px 24px; padding: 22px 18px;
-      border-radius: 20px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 14px 36px rgba(15, 39, 74, 0.1);
+      border: 1px solid var(--border);
     }
-    .card h2 { margin: 0 0 16px; font-size: 18px; color: #0f294a; font-weight: 800; }
-    label { display: block; font-weight: 700; font-size: 15px; margin: 14px 0 6px; color: #0f172a; }
+
+    .card h2 {
+      margin: 0 0 18px;
+      font-size: 20px;
+      color: var(--navy);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 7px;
+      font-size: 14px;
+    }
+
     input {
-      width: 100%; padding: 13px 14px; font-size: 16px; border: 1.5px solid #cbd5e1;
-      border-radius: 12px; outline: none; background: #f8fafc; transition: 0.2s;
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 16px;
+      color: var(--text);
+      background: #f9fafc;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
     }
-    input:focus { border-color: #1d3f6e; background: #fff; }
-    .hint { font-size: 12px; color: #64748b; margin-top: 6px; line-height: 1.4; }
+
+    input:focus {
+      border-color: var(--navy);
+      background: #fff;
+    }
+
+    .hint {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     button {
-      width: 100%; margin-top: 24px; padding: 14px; border: none; border-radius: 12px;
-      background: #142f55; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer;
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.05s;
     }
+
+    button:active { transform: scale(0.99); }
     button:disabled { opacity: 0.65; cursor: not-allowed; }
-    .msg { margin-top: 14px; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 600; text-align: center; display: none; }
-    .msg.ok { display: block; background: #dcfce7; color: #166534; }
-    .msg.err { display: block; background: #fee2e2; color: #991b1b; }
+
+    .status {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+      font-size: 14px;
+    }
+
+    .status.ok {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .status.err {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="header">
-      <div class="top-badge">
-        <div class="avatar-sm">م.ج</div>
-        <span class="name-sm">محمد جمال</span>
-      </div>
-      <div class="header-title">
-        <h1>طلب إجازة</h1>
-        <p>إجازات المخزن المحلي</p>
+  <header>
+    <div class="topbar">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>م.ج محمد جمال</span>
       </div>
     </div>
+    <div class="hero">
+      <h1>طلب إجازة</h1>
+      <p>إجازات المخزن المحلي</p>
+    </div>
+  </header>
 
-    <div class="card">
+  <main>
+    <section class="card">
       <h2>تقديم طلب إجازة جديد</h2>
       <form id="leaveForm">
-        <label for="code">كود الموظف</label>
-        <input id="code" type="number" placeholder="مثال: 23212" required />
-        <div class="hint">أدخل كودك الوظيفي المكون من أرقام كما هو مسجل في الشيت.</div>
+        <div class="field">
+          <label for="code">كود الموظف</label>
+          <input id="code" name="code" type="text" inputmode="numeric" placeholder="مثال: 23212" required />
+          <div class="hint">أدخل كودك الوظيفي المكون من أرقام كما هو مسجل في الشيت.</div>
+        </div>
 
-        <label for="date">تاريخ الإجازة</label>
-        <input id="date" type="date" required />
+        <div class="field">
+          <label for="date">تاريخ الإجازة</label>
+          <input id="date" name="date" type="date" required />
+        </div>
+
+        <div class="field">
+          <label for="days">عدد الأيام</label>
+          <input id="days" name="days" type="number" min="1" value="1" required />
+        </div>
 
         <button id="submitBtn" type="submit">إرسال الطلب</button>
-        <div id="msg" class="msg"></div>
+        <div id="statusBox" class="status" role="alert"></div>
       </form>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzUTdNMdyb8qZHO4tY3p3dixEoqHKa6jDCxGhQ_lA-xRnx_Qqt_S1fizdYhVtUarJP-/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwjc3QVFuVvmSaKqhagVcSWlWrXq1ZksUbM_FQi1vTHBT5nTdMDjo0DDuhzVN98s-zivg/exec";
 
     const form = document.getElementById("leaveForm");
-    const btn = document.getElementById("submitBtn");
-    const msg = document.getElementById("msg");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusBox = document.getElementById("statusBox");
 
-    function showMsg(text, type) {
-      msg.textContent = text;
-      msg.className = "msg " + type;
-      msg.style.display = "block";
+    function showStatus(type, message) {
+      statusBox.className = "status " + type;
+      statusBox.textContent = message;
     }
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      btn.disabled = true;
-      btn.textContent = "جاري الإرسال...";
-      msg.className = "msg";
-      msg.style.display = "none";
 
       const payload = {
         code: document.getElementById("code").value.trim(),
-        date: document.getElementById("date").value,
-        days: 1,
+        date: document.getElementById("date").value.trim(),
+        days: Number(document.getElementById("days").value || 1)
       };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري الإرسال...";
+      statusBox.className = "status";
+      statusBox.textContent = "";
 
       try {
         await fetch(WEB_APP_URL, {
           method: "POST",
           mode: "no-cors",
-          body: JSON.stringify(payload),
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
         });
-        showMsg("تم إرسال الطلب بنجاح ✅", "ok");
+
+        showStatus("ok", "تم إرسال الطلب بنجاح ✅");
         form.reset();
+        document.getElementById("days").value = 1;
       } catch (err) {
-        showMsg("حدث خطأ أثناء الإرسال: " + (err && err.message ? err.message : "حاول مرة أخرى."), "err");
+        showStatus("err", "تعذر إرسال الطلب، حاول مرة أخرى.");
       } finally {
-        btn.disabled = false;
-        btn.textContent = "إرسال الطلب";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "إرسال الطلب";
       }
     });
   </script>
