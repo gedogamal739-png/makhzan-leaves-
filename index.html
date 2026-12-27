@@ -36,83 +36,64 @@
     header {
       background: linear-gradient(135deg, var(--navy), var(--navy-2));
       color: #fff;
-      padding: 16px 20px 56px;
-      text-align: center;
+      padding: 18px 20px 64px;
     }
 
     .topbar {
       max-width: 520px;
-      margin: 0 auto 12px;
+      margin: 0 auto 14px;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
     }
 
-    /* هيدر الشعار الأفقي المصغر */
-    .brand-header {
+    .brand-pill {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 8px 16px;
-      border-radius: 12px;
-      backdrop-filter: blur(8px);
-    }
-
-    /* الأيقونة السداسية المصغرة */
-    .brand-icon {
-      width: 28px;
-      height: 28px;
       background: #ffffff;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-      border: 1.5px solid var(--gold);
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .brand-icon::before {
-      content: "م.ج";
-      font-family: "Cairo", sans-serif;
-      font-size: 11px;
-      font-weight: 800;
       color: var(--navy);
+      padding: 5px 12px 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
     }
 
-    .brand-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: 0.2px;
+    .brand-pill img {
+      height: 26px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .brand-pill span {
+      font-size: 13px;
+      font-weight: 800;
       line-height: 1;
+      white-space: nowrap;
     }
 
     .hero {
       max-width: 520px;
       margin: 0 auto;
+      text-align: center;
     }
 
     .hero h1 {
-      margin: 0 0 4px;
-      font-size: 24px;
+      margin: 0 0 6px;
+      font-size: 26px;
       font-weight: 800;
-      color: #ffffff;
     }
 
     .hero p {
       margin: 0;
       color: rgba(255, 255, 255, 0.85);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
     }
 
     main {
       max-width: 520px;
-      margin: -36px auto 32px;
+      margin: -42px auto 32px;
       padding: 0 16px;
     }
 
@@ -126,7 +107,7 @@
 
     .card h2 {
       margin: 0 0 18px;
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--navy);
     }
@@ -209,9 +190,9 @@
 <body>
   <header>
     <div class="topbar">
-      <div class="brand-header">
-        <span class="brand-title">محمد جمال</span>
-        <div class="brand-icon"></div>
+      <div class="brand-pill">
+        <img src="logo.png" alt="محمد جمال" />
+        <span>محمد جمال</span>
       </div>
     </div>
     <div class="hero">
@@ -233,11 +214,6 @@
         <div class="field">
           <label for="date">تاريخ الإجازة</label>
           <input id="date" name="date" type="date" required />
-        </div>
-
-        <div class="field">
-          <label for="days">عدد الأيام</label>
-          <input id="days" name="days" type="number" min="1" value="1" required />
         </div>
 
         <button id="submitBtn" type="submit">إرسال الطلب</button>
@@ -264,7 +240,7 @@
       const payload = {
         code: document.getElementById("code").value.trim(),
         date: document.getElementById("date").value.trim(),
-        days: Number(document.getElementById("days").value || 1)
+        days: 1
       };
 
       submitBtn.disabled = true;
@@ -282,7 +258,6 @@
 
         showStatus("ok", "تم إرسال الطلب بنجاح ✅");
         form.reset();
-        document.getElementById("days").value = 1;
       } catch (err) {
         showStatus("err", "تعذر إرسال الطلب، حاول مرة أخرى.");
       } finally {
